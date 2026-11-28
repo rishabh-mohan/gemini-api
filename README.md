@@ -1,6 +1,6 @@
 # gemini.api
 
-Allows you to use an enterprise account as if it were an API of it's own
+Allows you to use a Gemini Enterprise account as if it were an API of its own
 
 ## The Problem
 
@@ -16,41 +16,37 @@ The program allows you to run a JavaScript program with arguments, sending a pro
 ## Tech Stack
 
 - **Language:** JavaScript
-- **Libraries:** Cheerio, Playwright
+- **Libraries:** Playwright
 - **External tools:** Chromium
 
 ## Setup
 
-Step-by-step: how does someone who just cloned your repo get it
-running?
-
 ```bash
 git clone https://github.com/rishabh-mohan/gemini-api
 cd gemini-api
-./install.sh   # or whatever FIGURE THIS OUT
+npm install
+npx playwright install chromium
+node gemini-api.js
 ```
 
 ## Usage
 
-How to actually run the thing, with examples.
-
 ```bash
-node gemini-api.js {prompt} {model}
+node gemini-api.js #opens the browser w/ GE inside, needs you to log in.
+model Gemini 4 Neon #default is Auto, also accepts Gemini 4 Hydrogen, Claude Sonnet 5.5, etc. Needs exact names.
+prompt Hi there! How's it going? #anything put after "prompt" gets sent to Gemini.
 ```
 
 ## Roadmap
 
-Features you haven't built yet but plan to (pull these from your
-"Schedule" quadrant in the Eisenhower Matrix).
-
- Get browser to open to vertexai gemini chat
-* Accept user prompt and store for later
-* Detect login page vs gemini page, prevent pasting
-* paste text into new chat button
-* detect response
-* scrape text from response 
--- not in MVP
-* select model for prompting
+* Get browser to open to vertexai gemini chat [done]
+* Accept user prompt and store for later [done]
+* Detect login page vs gemini page, prevent pasting [done]
+* paste text into new chat button [done]
+* detect response [done]
+* scrape text from response [done] 
+-- not in MVP [done]
+* select model for prompting [done]
 * attach files
 * scrape file responses
 * make browser headless
