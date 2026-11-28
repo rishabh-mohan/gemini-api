@@ -9,7 +9,7 @@ export async function openVertexAI() {
     await page.goto(startUrl);
     console.log("Please log into VertexAI on the opened browser.");
     await page.waitForURL((url) => url.hostname === 'vertexaisearch.cloud.google.com', { timeout: 0 });
-    console.log("Successfully logged in. CTRL + C to quit.");
+    console.log("Connected. CTRL + C to quit, start with \"prompt\" to ask Gemini, or \"model\" to change your model (exact names only).");
     return { page };
 }
 
@@ -35,4 +35,13 @@ export async function askVertexAI(page, query) {
     return await msgs.last().innerText();
 }
 
+export async function swapModel(page, model) {
+    await page.getByRole('button', {name: 'Choose model'}).click();
+    if (await page.getByText(model, { exact: true }).count() == 0) {
+        await page.getByRole('button', {name: 'Choose model'}).click();
+        return "No such model found: " + model;
+    }
+    await page.getByText(model, { exact: true }).click();
+    return "Successfully loaded model " + model;  
+}
 
