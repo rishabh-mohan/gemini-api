@@ -34,3 +34,5 @@ export async function askVertexAI(page, query) {
     const msgs = page.locator('.markdown-document');
     return await msgs.last().innerText();
 }
+
+

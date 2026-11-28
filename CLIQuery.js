@@ -8,9 +8,6 @@ export class CLIQuery {
 
     async ask(query) {
         var answer = await this.rl.question(query);
-        while (answer.trim() === "") {
-            answer = await this.rl.question(query);
-        }
         return answer.trim();
     }
 
