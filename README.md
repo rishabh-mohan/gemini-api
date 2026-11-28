@@ -11,7 +11,7 @@ I wanted to use Argon for my personal projects without dealing with the website 
 
 The program allows you to run a JavaScript program with arguments, sending a prompt and desired model, and receiving a valid and complete response.
 
-![System diagram](docs/diagram.png)
+![System diagram](FLOWCHART.png)
 
 ## Tech Stack
 
