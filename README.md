@@ -51,5 +51,9 @@ prompt Hi there! How's it going? #anything put after "prompt" gets sent to Gemin
 * scrape file responses
 * make browser headless
 
+
+## video
+https://youtu.be/eqKqKUWdV5M
+
 ## Author
 Rishabh Mohan, github.com/rishabh-mohan/
