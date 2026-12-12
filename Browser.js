@@ -26,10 +26,10 @@ export async function askVertexAI(page, query) {
     }
     await page.getByRole('button', { name: 'Submit', exact: true }).click();
     
-    var needToStall = await page.locator('#ucs-live-announcer-0:text-is("Response complete")');
-    await needToStall.waitFor({ state:'detached' });
-    
-    var complete = await page.locator('#ucs-live-announcer-0:text-is("Response complete")');
+    var needToStall = await page.locator('#ucs-live-announcer-0:text-is("Generating response")');
+    await needToStall.waitFor();
+
+    var complete = await page.locator('#ucs-live-announcer-0:text("replied:")');
     await complete.waitFor({ timeout: 300000 });
     const msgs = page.locator('.markdown-document');
     return await msgs.last().innerText();
